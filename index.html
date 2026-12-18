@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leuchtspiegel – Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0e12;--ink:#eceae4;--mute:#9aa0a8;--panel:#171a20;--line:#2a2f38;--acc:#36a2ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1100px;margin:0 auto;padding:22px 18px 6px}
+h1{font-size:40px;line-height:1.05;font-weight:900;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:62ch}
+</style>
+<header>
+  <h1>Leuchtspiegel</h1>
+  <p><a href="anleitung.html" style="color:#36a2ff">Zur Bauanleitung</a> · Ein Ganzkörperspiegel, der dort leuchtet, wo deine Hand ist. Probier es aus: Fahr mit der Maus oder dem Finger über den Spiegel, oder male auf dem kleinen Spiegel in der Handy-App.</p>
+</header>
+
+<style>
+.stage{max-width:1100px;margin:0 auto;padding:16px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.room{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:20px 0 0;background:radial-gradient(ellipse at 50% 30%,#1b2029,#0c0e12 70%);border-radius:10px;min-height:76vh}
+.wall{position:relative;height:72vh;aspect-ratio:1/4;max-width:100%}
+.frame{position:absolute;inset:0;border-radius:3px;background:#3a2a1d;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px #50392a;padding:9px}
+#mir{position:relative;width:100%;height:100%;border-radius:1px;touch-action:none;cursor:pointer;overflow:hidden;background:linear-gradient(135deg,#3a424b,#646d77 45%,#545d67 55%,#2c333b)}
+#mir::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.09) 0 18%,transparent 18%)}
+#lit{position:absolute;inset:-4%;width:108%;height:108%;filter:blur(1.4vh);mix-blend-mode:screen;pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(#0c0e12,#15181e);border-radius:0 0 10px 10px}
+.hint{position:absolute;top:14px;left:14px;font-size:13px;color:var(--mute);background:rgba(12,14,18,.7);padding:6px 10px;border-radius:6px}
+@media(max-width:820px){h1{font-size:30px}header p{font-size:14px}.stage{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 10px 30px}.room{min-height:auto;padding:10px 8px 18px;background:none}.floor,.hint{display:none}.wall{height:78vh}}
+</style>
+<main class="stage">
+  <section class="room" aria-label="Spiegel">
+    <div class="floor"></div>
+    <div class="wall"><div class="frame"><div id="mir"><canvas id="lit" width="11" height="92"></canvas></div></div></div>
+    <div class="hint">Maus drüber = Hand davor · gedrückt = ganz nah</div>
+  </section>
+
+<style>
+.phone{background:#000;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #2a2f38,0 20px 50px rgba(0,0,0,.5)}
+.screen{background:#111;border-radius:28px;padding:18px 16px 20px;color:#eee}
+.screen h2{font-size:24px;margin:2px 0 12px}
+.screen label{display:flex;justify-content:space-between;margin:16px 0 6px;font-weight:700;font-size:15px}
+.screen label span{font-weight:400;color:#aaa}
+.screen input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.screen input[type=color]{width:100%;height:52px;border:0;background:none;padding:0;cursor:pointer}
+.screen button{width:100%;min-height:46px;font:700 16px "Noto Sans",sans-serif;border:0;border-radius:8px;cursor:pointer}
+.screen button:focus-visible,.screen input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.minw{margin:0 auto;height:300px;aspect-ratio:1/4;border-radius:3px;background:linear-gradient(135deg,#4a525b,#79828c 50%,#3e464f)}
+#mini{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;mix-blend-mode:screen}
+@media(max-width:820px){.phone{border-radius:22px;padding:6px}.screen{border-radius:17px;padding:12px 10px}.screen h2{font-size:19px}.screen label{font-size:13px;margin:12px 0 4px}.screen label span{display:none}.minw{height:34vh}.note{font-size:11px}.screen input[type=color]{height:40px}}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+  <aside class="phone" aria-label="Handy-App">
+    <div class="screen">
+      <h2>Spiegel</h2>
+      <button id="pow" type="button"></button>
+      <label for="col">Farbe</label>
+      <input id="col" type="color" value="#008cff">
+      <label for="mini">Spiegel am Handy <span>Finger drüber</span></label>
+      <div class="minw"><canvas id="mini" width="100" height="400"></canvas></div>
+      <label for="bri">Max. Helligkeit</label>
+      <input id="bri" type="range" min="20" max="255" value="230">
+      <label for="glo">Grundleuchten <span>ohne Hand</span></label>
+      <input id="glo" type="range" min="0" max="60" value="0">
+      <label for="spr">Grösse des Lichts <span id="sprv"></span></label>
+      <input id="spr" type="range" min="30" max="150" value="70">
+      <p class="note">Simulation im Browser. Der echte Spiegel macht dasselbe mit einem Tiefensensor und 1012 LEDs hinter Spionspiegel-Glas.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const COLS=11, PER=92, CP=36.55, LP=16.67, H=(PER-1)*LP, W=(COLS-1)*CP, N=COLS*PER;
+const $=id=>document.getElementById(id);
+const mir=$('mir'), mini=$('mini'), nx=mini.getContext('2d');
+const off=$('lit'); const ox=off.getContext('2d'); const img=ox.createImageData(COLS,PER);
+const level=new Float32Array(N);
+const st={on:true,col:'#008cff',bri:230,glo:0,spr:70};
+try{Object.assign(st,window.claude?.hot?.data||{})}catch(e){}
+$('col').value=st.col;$('bri').value=st.bri;$('glo').value=st.glo;$('spr').value=st.spr;
+window.claude?.hot?.snapshot?.(()=>st);
+
+let hand=null;            // {x,y,c} in 0..1 auf dem grossen Spiegel
+const P=new Map(); let fingers=[];
+
+const pw=$('pow');
+const showPow=()=>{pw.textContent=st.on?'Ausschalten':'Einschalten';pw.style.background=st.on?'#eee':'#36a2ff';pw.style.color=st.on?'#111':'#fff'};
+pw.addEventListener('click',()=>{st.on=!st.on;showPow()});showPow();
+const sprv=()=>{$('sprv').textContent=st.spr<60?'klein':st.spr<100?'mittel':'gross'};sprv();
+$('col').addEventListener('input',e=>st.col=e.target.value);
+$('bri').addEventListener('input',e=>st.bri=+e.target.value);
+$('glo').addEventListener('input',e=>st.glo=+e.target.value);
+$('spr').addEventListener('input',e=>{st.spr=+e.target.value;sprv()});
+
+const rel=(el,e)=>{const r=el.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+// grosser Spiegel: Maus/Finger = Hand
+let down=false;
+mir.addEventListener('pointerdown',e=>{down=true;mir.setPointerCapture(e.pointerId);const[x,y]=rel(mir,e);hand={x,y}});
+mir.addEventListener('pointermove',e=>{const[x,y]=rel(mir,e);hand={x,y}});
+mir.addEventListener('pointerup',e=>{down=false;if(e.pointerType!=='mouse')hand=null});
+mir.addEventListener('pointercancel',()=>{down=false;hand=null});
+mir.addEventListener('pointerleave',()=>{if(!down)hand=null});
+// kleiner Spiegel im Handy
+const ev=e=>{e.preventDefault();const t=e.type;
+  if(t==='pointerdown')mini.setPointerCapture(e.pointerId);
+  if(t==='pointerup'||t==='pointercancel')P.delete(e.pointerId);
+  else if(t==='pointerdown'||P.has(e.pointerId))P.set(e.pointerId,rel(mini,e));
+  fingers=[...P.values()]};
+for(const t of['pointerdown','pointermove','pointerup','pointercancel'])mini.addEventListener(t,ev);
+
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+
+
+function frame(){
+  // Treffer sammeln (wie im ESP32-Programm)
+  const hits=[];
+  if(st.on){
+    if(hand)hits.push([(hand.x-.5)*W,(1-hand.y)*H,down?1:.6]);
+    for(const f of fingers)hits.push([(f[0]-.5)*W,(1-f[1])*H,1]);
+  }
+  const [R,G,B]=hex(st.col);
+  for(let c=0;c<COLS;c++)for(let k=0;k<PER;k++){
+    const lx=(c-(COLS-1)/2)*CP, ly=k*LP; let best=0;
+    for(const[hx,hy,hc]of hits){const sp=st.spr*(.6+.8*hc),dx=lx-hx,dy=ly-hy;if(Math.abs(dx)>3*sp||Math.abs(dy)>3*sp)continue;const v=hc*Math.exp(-(dx*dx+dy*dy)/(2*sp*sp));if(v>best)best=v}
+    const i=c*PER+k; const t=st.on?best:0;
+    level[i]+=(t-level[i])*(t>level[i]?.35:.05);
+    let b=st.on?st.glo/255+level[i]*(1-st.glo/255):level[i]; b*=st.bri/255;
+    const p=((PER-1-k)*COLS+c)*4; img.data[p]=R*b; img.data[p+1]=G*b; img.data[p+2]=B*b; img.data[p+3]=255;
+  }
+  ox.putImageData(img,0,0);
+  // kleiner Spiegel im Handy
+  nx.fillStyle='#000';nx.fillRect(0,0,100,400);nx.imageSmoothingEnabled=true;nx.globalCompositeOperation='lighter';nx.drawImage(off,0,0,100,400);nx.globalCompositeOperation='source-over';
+  for(const f of fingers){nx.strokeStyle='rgba(255,255,255,.8)';nx.lineWidth=2;nx.beginPath();nx.arc(f[0]*100,f[1]*400,9,0,7);nx.stroke()}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

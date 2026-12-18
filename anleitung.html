@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leuchtspiegel 40 × 160 – Bauanleitung</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#111,#eceae4);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#111,#eceae4);--card:light-dark(#f3f3f0,#1d2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans",Verdana,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+svg{display:block;width:100%;height:auto;color:var(--line)}
+h2{font-size:22px;margin:0}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 0 20px;border-bottom:3px solid var(--line)}
+header h1{font-size:46px;line-height:1.05;font-weight:900;margin:0 0 10px}
+header p{margin:0 0 6px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.meta span{border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:700;font-size:15px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-weight:700}
+header svg{max-height:420px}
+@media(max-width:700px){header{grid-template-columns:1fr}header h1{font-size:36px}header svg{max-height:320px}}
+</style>
+<header>
+  <div>
+    <h1>Leuchtspiegel 40 × 160</h1>
+    <p>Ein Ganzkörperspiegel. Kommt deine Hand näher, leuchtet er genau dort in deiner Farbe. Je näher die Hand, desto heller. Je mehr Fläche sie abdeckt, desto grösser das Licht.</p>
+    <p>1012 LEDs hinter doppelter Streuschicht, nur 5 cm dick, damit das Licht weich wird und keine Punkte zu sehen sind. Ohne Löten, ohne Internet. Gesteuert übers Handy.</p>
+    <div class="meta"><span>1–2 Wochenenden</span><span>5 cm dick</span><span>ca. CHF 235–315</span><span>2 Personen fürs Glas</span></div>
+    <div class="nav"><a href="#teile">Teile</a><a href="#bauen">Bauen</a><a href="#programm">Programm</a><a href="#hilfe">Hilfe</a></div>
+  </div>
+  <svg viewBox="0 0 200 360" aria-label="Ganzkörperspiegel mit leuchtender Stelle neben einer Hand">
+    <defs>
+      <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd6de"/><stop offset=".5" stop-color="#eef2f5"/><stop offset="1" stop-color="#aab3bd"/></linearGradient>
+      <radialGradient id="glow" cx="62%" cy="36%" r="30%"><stop offset="0" stop-color="#36a2ff" stop-opacity=".95"/><stop offset=".6" stop-color="#36a2ff" stop-opacity=".3"/><stop offset="1" stop-color="#36a2ff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="60" y="6" width="80" height="320" stroke="currentColor" stroke-width="6" fill="none"/>
+    <rect x="65" y="11" width="70" height="310" fill="url(#m)"/>
+    <rect x="65" y="11" width="70" height="310" fill="url(#glow)"/>
+    <path d="M75 40l30-20M70 90l50-40" stroke="#fff" stroke-width="3" opacity=".6"/>
+    <path d="M128 98c6-8 17-6 20 2l5-17c2-7 12-5 10 3l-3 17 6-21c2-7 12-5 10 3l-6 23 6-15c2-6 11-4 9 3l-9 31c-5 15-20 23-34 17l-17-9c-6-3-5-11 2-11z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="94" y="0" width="12" height="7" fill="currentColor"/><rect x="94" y="326" width="12" height="7" fill="currentColor"/>
+    <path d="M20 352h160" stroke="currentColor" stroke-width="2"/>
+  </svg>
+</header>
+
+<style>
+.warn{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-left:6px solid #ffdb00;padding:14px 16px;margin:22px 0}
+.warn b{display:block}
+.tri{flex:none;width:34px}
+</style>
+<div class="warn">
+  <svg class="tri" viewBox="0 0 34 30"><path d="M17 2 32 28H2Z" fill="#ffdb00" stroke="#111" stroke-width="2"/><path d="M17 11v8M17 22v2" stroke="#111" stroke-width="3"/></svg>
+  <div><b>Wichtig</b>Nur das geschlossene 5-V-Netzteil verwenden, nie selbst an 230 V arbeiten. Das Glas mit Arbeitshandschuhen und zu zweit tragen. Der fertige Spiegel wiegt ca. 13 kg: an der Wand gut befestigen oder anlehnen und oben gegen Kippen sichern. Die Sensoren arbeiten mit unsichtbarem Laser der Klasse 1, das ist für die Augen unbedenklich.</div>
+</div>
+
+<style>
+.sec{margin:40px 0 14px;display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:6px;scroll-margin-top:12px}
+.sub{margin:22px 0 10px;font-size:17px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.part{border:2px solid var(--line);border-radius:6px;padding:10px;display:grid;grid-template-rows:auto 70px auto;gap:6px}
+.part .top{display:flex;justify-content:space-between;font-weight:900;font-size:20px}
+.part small{font-size:13px;line-height:1.35;color:var(--mute)}
+.part svg{height:70px}
+.part.own{border-style:dashed}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools span{background:var(--card);padding:6px 12px;border-radius:4px;font-size:15px}
+</style>
+<div class="sec" id="teile"><h2>Teile</h2></div>
+<h3 class="sub">AliExpress</h3>
+<div class="parts" id="partsA"></div>
+<h3 class="sub">Schweiz: Baumarkt, Glaserei, Galaxus</h3>
+<div class="parts" id="partsB"></div>
+<h3 class="sub">Werkzeug</h3>
+<div class="tools"><span>Akkuschrauber + 3-mm- und 10-mm-Bohrer</span><span>Massband + Winkel</span><span>Bleistift</span><span>Cutter + Schere</span><span>Holzleim</span><span>Schraubzwingen</span><span>Pinsel</span><span>Sprühflasche mit Wasser + 1 Tropfen Spülmittel</span><span>Rakel oder alte Kundenkarte</span><span>Heissklebepistole</span><span>Arbeitshandschuhe</span><span>Laptop</span><span>Handy</span></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:18px;margin-top:18px}
+.step{border:2px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.step .n{font-size:54px;font-weight:900;line-height:1}
+.step .head{display:flex;gap:14px;align-items:center}
+.step .head h3{margin:0;font-size:19px}
+.step ul{margin:0;padding-left:20px}
+.step li{margin:3px 0}
+.step .fig{background:var(--card);border-radius:4px;padding:8px}
+.step code,.prog code,.faq code{background:var(--card);padding:1px 6px;border-radius:3px;font-weight:700}
+</style>
+<div class="sec" id="bauen"><h2>Bauen</h2></div>
+<div class="steps" id="steps"></div>
+
+<style>
+.prog ol{padding-left:22px}
+.prog li{margin:6px 0}
+.codebox{position:relative;margin-top:14px}
+.codebox pre{background:#111;color:#e8e8e8;padding:16px;border-radius:6px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:420px}
+.codebox button{position:absolute;top:10px;right:10px;min-height:44px;padding:0 18px;font:700 15px "Noto Sans",sans-serif;border:0;border-radius:6px;background:#ffdb00;color:#111;cursor:pointer}
+.codebox button:focus-visible{outline:3px solid #36a2ff}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+td,th{border-bottom:1px solid var(--mute);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}
+</style>
+<div class="sec" id="programm"><h2>Programm aufspielen</h2></div>
+<div class="prog">
+<ol>
+  <li><b>Arduino IDE 2</b> auf dem Laptop installieren (arduino.cc → Software).</li>
+  <li>Links auf <b>Boards Manager</b> → <code>esp32</code> suchen → <b>esp32 by Espressif Systems</b> installieren.</li>
+  <li>Links auf <b>Library Manager</b> → nacheinander installieren: <code>FastLED</code> und <code>SparkFun VL53L5CX</code>.</li>
+  <li>Neuen Sketch öffnen, alles löschen, den Code unten einfügen (<b>Kopieren</b>-Knopf).</li>
+  <li>Ganz oben bei <code>AP_PASS</code> ein <b>eigenes Passwort</b> eintragen (mind. 8 Zeichen).</li>
+  <li>Oben: Board <b>ESP32 Dev Module</b> und den USB-Port wählen.</li>
+  <li><b>Hochladen</b> (Pfeil nach rechts). Bleibt es bei «Connecting…» hängen: Taste <b>BOOT</b> am ESP32 drücken, bis es losgeht.</li>
+  <li>Kommt eine rote Fehlermeldung: Screenshot machen und mir schicken.</li>
+</ol>
+<p>Diese Einstellungen oben im Code musst du eventuell anpassen:</p>
+<table class="stack">
+<thead><tr><th>Einstellung</th><th>Was</th><th>Wann ändern</th></tr></thead>
+<tbody>
+<tr><td><code>AP_PASS</code></td><td>WLAN-Passwort des Spiegels</td><td>Immer, vor dem ersten Hochladen</td></tr>
+<tr><td><code>SENSOR_GAP</code></td><td>mm vom Sensor bis zur nächsten LED</td><td>Nachmessen (Schritt 11) und eintragen</td></tr>
+<tr><td><code>FLIP_X_…</code> / <code>FLIP_Y_…</code></td><td>Spiegelt das Bild eines Sensors</td><td>Licht kommt seitenverkehrt (X) oder höhenverkehrt (Y): auf <code>true</code> setzen</td></tr>
+</tbody></table>
+<div class="codebox"><button id="copy" type="button">Kopieren</button><pre id="code">// Leuchtspiegel 40 x 160 x 5 cm – Licht folgt der Hand
+// ESP32 + 1012 LEDs WS2812B (11 Bahnen x 92, 60 LEDs/m) + 2 Tiefensensoren VL53L5CX (oben + unten)
+// Bibliotheken: FastLED, SparkFun VL53L5CX Arduino Library
+
+#include &lt;Wire.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;Preferences.h&gt;
+#include &lt;FastLED.h&gt;
+#include &lt;SparkFun_VL53L5CX_Library.h&gt;
+
+// ======== EINSTELLUNGEN (nur hier etwas ändern) ========
+#define LED_PIN    16         // Datenkabel der LEDs
+#define COLS       11         // senkrechte LED-Bahnen
+#define PER_COL    92         // LEDs pro Bahn
+#define MAX_MA     5500       // Stromlimit in mA (Netzteil 6 A)
+#define LPN_PIN    26         // LPn-Kabel vom UNTEREN Sensor
+
+const float COL_PITCH    = 36.55;  // mm zwischen zwei Bahnen
+const float LED_PITCH    = 16.67;  // mm zwischen zwei LEDs (60 LEDs/m)
+const float SENSOR_GAP   = 70.0;   // mm vom Sensor bis zur ersten/letzten LED einer Bahn (nachmessen!)
+const float SENSOR_OUT   = 15.0;   // mm, wie weit die Sensoren vor der Spiegelfläche sitzen
+const float TILT_DEG     = 25.0;   // Neigung der Sensoren weg vom Spiegel
+const float NEAR_MM      = 20.0;   // Hand so nah = volle Helligkeit
+
+bool FLIP_X_BOTTOM = false, FLIP_Y_BOTTOM = false;  // Licht seitenverkehrt? -&gt; true
+bool FLIP_X_TOP    = false, FLIP_Y_TOP    = false;
+
+const char* AP_NAME = &quot;Spiegel&quot;;
+const char* AP_PASS = &quot;spiegel123&quot;;   // BITTE ÄNDERN (mind. 8 Zeichen)
+// =======================================================
+
+#define NUM_LEDS (COLS * PER_COL)
+const float FOV_DEG = 45.0;
+const float H = (PER_COL - 1) * LED_PITCH;   // Höhe der LED-Fläche in mm
+
+float FAR_MM = 250.0;    // in der App einstellbar
+float SPREAD_MM = 70.0;  // in der App einstellbar
+
+CRGB leds[NUM_LEDS];
+float level[NUM_LEDS], target[NUM_LEDS];
+
+WebServer server(80);
+Preferences prefs;
+uint8_t colR = 0, colG = 140, colB = 255, maxBright = 230, idleGlow = 0;
+bool powerOn = true;   // Ein/Aus über die App
+
+// Finger auf dem Handy-Spiegel
+struct TouchPt { float x, y; };
+TouchPt touches[5];
+int touchCount = 0;
+uint32_t touchTime = 0;
+
+struct Hit { float x, y, c; };
+Hit hits[128];
+int hitCount = 0;
+
+struct Eye {
+  SparkFun_VL53L5CX dev;
+  VL53L5CX_ResultsData data;
+  bool ok = false;
+  bool top;             // true = oben, schaut nach unten
+  bool flipX, flipY;
+  uint16_t baseline[64];
+  int calFrames = 0;
+  Hit buf[64];
+  int n = 0;
+};
+Eye eyeBottom, eyeTop;
+const int CAL_NEEDED = 40;
+
+int ledIndex(int c, int k) {          // k = LED von unten gezählt
+  return c * PER_COL + ((c % 2 == 0) ? k : PER_COL - 1 - k);
+}
+float ledX(int c) { return (c - (COLS - 1) / 2.0f) * COL_PITCH; }
+float ledY(int k) { return k * LED_PITCH; }
+
+void startCalibration() {
+  for (Eye* e : { &amp;eyeBottom, &amp;eyeTop }) {
+    for (int i = 0; i &lt; 64; i++) e-&gt;baseline[i] = 4000;
+    e-&gt;calFrames = 0; e-&gt;n = 0;
+  }
+}
+bool calibrating() {
+  return (eyeBottom.ok &amp;&amp; eyeBottom.calFrames &lt; CAL_NEEDED) || (eyeTop.ok &amp;&amp; eyeTop.calFrames &lt; CAL_NEEDED);
+}
+
+void readEye(Eye&amp; e) {
+  if (!powerOn) { e.n = 0; return; }
+  if (!e.ok || !e.dev.isDataReady()) return;
+  if (!e.dev.getRangingData(&amp;e.data)) return;
+  const float t = TILT_DEG * DEG_TO_RAD;
+  const float s = e.top ? -1 : 1;        // oben schaut nach unten
+  const float fy = s * cosf(t), fz = sinf(t);
+  const float uy = -s * sinf(t), uz = cosf(t);
+  const float sy = e.top ? H + SENSOR_GAP : -SENSOR_GAP;
+  e.n = 0;
+  for (int k = 0; k &lt; 64; k++) {
+    int row = k / 8, col = k % 8;
+    if (e.flipX) col = 7 - col;
+    if (e.flipY) row = 7 - row;
+    uint16_t d = e.data.distance_mm[k];
+    uint8_t st = e.data.target_status[k];
+    bool valid = (st == 5 || st == 9) &amp;&amp; d &gt; 0;
+    if (e.calFrames &lt; CAL_NEEDED) { if (valid &amp;&amp; d &lt; e.baseline[k]) e.baseline[k] = d; continue; }
+    if (!valid || d &gt; (int)e.baseline[k] - 50) continue;
+    float ah = ((col - 3.5f) / 8.0f) * FOV_DEG * DEG_TO_RAD;
+    float av = ((row - 3.5f) / 8.0f) * FOV_DEG * DEG_TO_RAD;
+    float dx = s * tanf(ah), dy = fy + tanf(av) * uy, dz = fz + tanf(av) * uz;
+    float nrm = sqrtf(dx * dx + dy * dy + dz * dz);
+    float px = d * dx / nrm, py = sy + d * dy / nrm, pz = d * dz / nrm + SENSOR_OUT;
+    if (pz &lt; 0) pz = 0;
+    float c = (FAR_MM - pz) / (FAR_MM - NEAR_MM);
+    if (c &lt;= 0) continue;
+    e.buf[e.n++] = { px, py, c &gt; 1 ? 1 : c };
+  }
+  if (e.calFrames &lt; CAL_NEEDED) e.calFrames++;
+}
+
+void computeTargets() {
+  hitCount = 0;
+  for (Eye* e : { &amp;eyeBottom, &amp;eyeTop }) for (int i = 0; i &lt; e-&gt;n; i++) hits[hitCount++] = e-&gt;buf[i];
+  if (millis() - touchTime &lt; 400) {                 // Finger auf dem Handy = volle Helligkeit
+    const float W = (COLS - 1) * COL_PITCH;
+    for (int i = 0; i &lt; touchCount &amp;&amp; hitCount &lt; 128; i++)
+      hits[hitCount++] = { (touches[i].x - 0.5f) * W, (1.0f - touches[i].y) * H, 1.0f };
+  }
+  for (int c = 0; c &lt; COLS; c++) {
+    for (int k = 0; k &lt; PER_COL; k++) {
+      float lx = ledX(c), ly = ledY(k), best = 0;
+      for (int h = 0; h &lt; hitCount; h++) {
+        float sp = SPREAD_MM * (0.6f + 0.8f * hits[h].c);
+        float dx = lx - hits[h].x, dy = ly - hits[h].y;
+        if (fabsf(dx) &gt; 3 * sp || fabsf(dy) &gt; 3 * sp) continue;   // weit weg: überspringen
+        float v = hits[h].c * expf(-(dx * dx + dy * dy) / (2 * sp * sp));
+        if (v &gt; best) best = v;
+      }
+      target[ledIndex(c, k)] = best;
+    }
+  }
+}
+
+void drawLeds() {
+  if (!powerOn) { FastLED.clear(); FastLED.show(); return; }
+  bool cal = calibrating();
+  for (int i = 0; i &lt; NUM_LEDS; i++) {
+    float t = cal ? 0 : target[i];
+    level[i] += (t - level[i]) * (t &gt; level[i] ? 0.35f : 0.05f);
+    float b = idleGlow / 255.0f + level[i] * (1.0f - idleGlow / 255.0f);
+    leds[i] = CRGB(colR, colG, colB);
+    leds[i].nscale8_video((uint8_t)(b * maxBright));
+  }
+  // Status-LED unten links: blinkt weiss = kalibriert, rot = Sensor fehlt
+  if (!eyeBottom.ok || !eyeTop.ok) leds[ledIndex(0, 0)] = (millis() / 400) % 2 ? CRGB(40, 0, 0) : CRGB::Black;
+  else if (cal) leds[ledIndex(0, 0)] = (millis() / 250) % 2 ? CRGB(25, 25, 25) : CRGB::Black;
+  FastLED.show();
+}
+
+// ---------- Handy-App ----------
+String hex2(uint8_t v) { char b[3]; sprintf(b, &quot;%02x&quot;, v); return String(b); }
+
+void handleRoot() {
+  String col = &quot;#&quot; + hex2(colR) + hex2(colG) + hex2(colB);
+  String h = F(&quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta name=viewport content=&#x27;width=device-width,initial-scale=1&#x27;&gt;&quot;
+    &quot;&lt;meta name=apple-mobile-web-app-capable content=yes&gt;&lt;meta name=mobile-web-app-capable content=yes&gt;&quot;
+    &quot;&lt;meta name=apple-mobile-web-app-title content=Spiegel&gt;&lt;meta name=theme-color content=#111&gt;&quot;
+    &quot;&lt;title&gt;Spiegel&lt;/title&gt;&lt;style&gt;body{font-family:sans-serif;max-width:420px;margin:30px auto;padding:0 16px;background:#111;color:#eee}&quot;
+    &quot;label{display:flex;justify-content:space-between;margin:22px 0 8px;font-weight:bold}label span{font-weight:normal;color:#aaa}&quot;
+    &quot;input[type=range]{width:100%}input[type=color]{width:100%;height:70px;border:0;background:none}&quot;
+    &quot;button{width:100%;padding:14px;margin-top:26px;font-size:17px;border:0;border-radius:8px;background:#eee;color:#111}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;
+    &quot;&lt;h1&gt;Spiegel&lt;/h1&gt;&lt;button id=p style=&#x27;margin-top:0&#x27;&gt;&lt;/button&gt;&lt;label&gt;Farbe&lt;/label&gt;&lt;input type=color id=c value=&#x27;&quot;);
+  h += col;
+  h += F(&quot;&#x27;&gt;&lt;label&gt;Spiegel am Handy &lt;span&gt;mit dem Finger drüberfahren&lt;/span&gt;&lt;/label&gt;&quot;
+    &quot;&lt;canvas id=m width=100 height=400 style=&#x27;display:block;margin:0 auto;height:55vh;aspect-ratio:1/4;&quot;
+    &quot;background:linear-gradient(135deg,#cfd6de,#eef2f5 50%,#aab3bd);border-radius:4px;touch-action:none&#x27;&gt;&lt;/canvas&gt;&quot;
+    &quot;&lt;label&gt;Max. Helligkeit&lt;/label&gt;&lt;input type=range id=b min=20 max=255 value=&#x27;&quot;);
+  h += String(maxBright);
+  h += F(&quot;&#x27;&gt;&lt;label&gt;Grundleuchten &lt;span&gt;ohne Hand&lt;/span&gt;&lt;/label&gt;&lt;input type=range id=g min=0 max=60 value=&#x27;&quot;);
+  h += String(idleGlow);
+  h += F(&quot;&#x27;&gt;&lt;label&gt;Reagiert ab &lt;span id=dv&gt;&lt;/span&gt;&lt;/label&gt;&lt;input type=range id=d min=60 max=600 step=10 value=&#x27;&quot;);
+  h += String((int)FAR_MM);
+  h += F(&quot;&#x27;&gt;&lt;label&gt;Grösse des Lichts &lt;span id=sv&gt;&lt;/span&gt;&lt;/label&gt;&lt;input type=range id=s min=30 max=150 value=&#x27;&quot;);
+  h += String((int)SPREAD_MM);
+  h += F(&quot;&#x27;&gt;&lt;button id=k&gt;Neu kalibrieren (3 s Abstand halten)&lt;/button&gt;&quot;
+    &quot;&lt;script&gt;const u=()=&gt;{dv.textContent=Math.round(d.value/10)+&#x27; cm&#x27;;sv.textContent=s.value&lt;60?&#x27;klein&#x27;:s.value&lt;100?&#x27;mittel&#x27;:&#x27;gross&#x27;};&quot;
+    &quot;const send=()=&gt;{u();fetch(&#x27;/set?c=&#x27;+encodeURIComponent(c.value)+&#x27;&amp;b=&#x27;+b.value+&#x27;&amp;g=&#x27;+g.value+&#x27;&amp;d=&#x27;+d.value+&#x27;&amp;s=&#x27;+s.value)};&quot;
+    &quot;c.oninput=send;for(const e of[b,g,d,s]){e.onchange=send;e.oninput=u}u();k.onclick=()=&gt;fetch(&#x27;/cal&#x27;);&quot;
+    &quot;let on=&quot;);
+  h += powerOn ? &quot;true&quot; : &quot;false&quot;;
+  h += F(&quot;;const sp=()=&gt;{p.textContent=on?&#x27;Ausschalten&#x27;:&#x27;Einschalten&#x27;;p.style.background=on?&#x27;#eee&#x27;:&#x27;#36a2ff&#x27;};sp();&quot;
+    &quot;p.onclick=()=&gt;{on=!on;sp();fetch(&#x27;/power?on=&#x27;+(on?1:0))};&quot;
+    &quot;const x2=m.getContext(&#x27;2d&#x27;),P=new Map();let pts=[],busy=0,last=0;&quot;
+    &quot;const draw=()=&gt;{x2.clearRect(0,0,100,400);for(const q of pts){const g=x2.createRadialGradient(q[0]*100,q[1]*400,0,q[0]*100,q[1]*400,45);&quot;
+    &quot;g.addColorStop(0,c.value);g.addColorStop(1,&#x27;rgba(0,0,0,0)&#x27;);x2.fillStyle=g;x2.fillRect(0,0,100,400)}};&quot;
+    &quot;const tx=f=&gt;{const n=Date.now();if(!f&amp;&amp;(busy||n-last&lt;60))return;busy=1;last=n;&quot;
+    &quot;fetch(&#x27;/touch?t=&#x27;+pts.map(q=&gt;q[0].toFixed(3)+&#x27;,&#x27;+q[1].toFixed(3)).join(&#x27;;&#x27;)).finally(()=&gt;busy=0)};&quot;
+    &quot;const ev=e=&gt;{e.preventDefault();const r=m.getBoundingClientRect(),t=e.type;&quot;
+    &quot;if(t==&#x27;pointerdown&#x27;)m.setPointerCapture(e.pointerId);&quot;
+    &quot;if(t==&#x27;pointerup&#x27;||t==&#x27;pointercancel&#x27;)P.delete(e.pointerId);&quot;
+    &quot;else if(t==&#x27;pointerdown&#x27;||P.has(e.pointerId))P.set(e.pointerId,[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]);&quot;
+    &quot;pts=[...P.values()];draw();tx(t!=&#x27;pointermove&#x27;)};&quot;
+    &quot;for(const t of[&#x27;pointerdown&#x27;,&#x27;pointermove&#x27;,&#x27;pointerup&#x27;,&#x27;pointercancel&#x27;])m.addEventListener(t,ev);&quot;
+    &quot;setInterval(()=&gt;{if(pts.length)tx(0)},150);&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;&quot;);
+  server.send(200, &quot;text/html&quot;, h);
+}
+
+void handleSet() {
+  if (server.hasArg(&quot;c&quot;)) { long v = strtol(server.arg(&quot;c&quot;).c_str() + 1, NULL, 16); colR = (v &gt;&gt; 16) &amp; 255; colG = (v &gt;&gt; 8) &amp; 255; colB = v &amp; 255; }
+  if (server.hasArg(&quot;b&quot;)) maxBright = constrain(server.arg(&quot;b&quot;).toInt(), 20, 255);
+  if (server.hasArg(&quot;g&quot;)) idleGlow = constrain(server.arg(&quot;g&quot;).toInt(), 0, 60);
+  if (server.hasArg(&quot;d&quot;)) FAR_MM = constrain(server.arg(&quot;d&quot;).toInt(), 60, 600);
+  if (server.hasArg(&quot;s&quot;)) SPREAD_MM = constrain(server.arg(&quot;s&quot;).toInt(), 30, 150);
+  prefs.putUChar(&quot;r&quot;, colR); prefs.putUChar(&quot;g&quot;, colG); prefs.putUChar(&quot;bl&quot;, colB);
+  prefs.putUChar(&quot;mb&quot;, maxBright); prefs.putUChar(&quot;ig&quot;, idleGlow);
+  prefs.putFloat(&quot;far&quot;, FAR_MM); prefs.putFloat(&quot;sp&quot;, SPREAD_MM);
+  server.send(200, &quot;text/plain&quot;, &quot;ok&quot;);
+}
+void handleCal() { startCalibration(); server.send(200, &quot;text/plain&quot;, &quot;ok&quot;); }
+
+void handleTouch() {                     // t=x,y;x,y  (0..1, oben links = 0,0)
+  String t = server.arg(&quot;t&quot;);
+  touchCount = 0;
+  int start = 0;
+  while (start &lt; (int)t.length() &amp;&amp; touchCount &lt; 5) {
+    int end = t.indexOf(&#x27;;&#x27;, start); if (end &lt; 0) end = t.length();
+    int comma = t.indexOf(&#x27;,&#x27;, start);
+    if (comma &gt; start &amp;&amp; comma &lt; end) {
+      touches[touchCount].x = t.substring(start, comma).toFloat();
+      touches[touchCount].y = t.substring(comma + 1, end).toFloat();
+      touchCount++;
+    }
+    start = end + 1;
+  }
+  touchTime = touchCount ? millis() : 0;
+  server.send(200, &quot;text/plain&quot;, &quot;ok&quot;);
+}
+
+void handlePower() {
+  bool want = server.arg(&quot;on&quot;) == &quot;1&quot;;
+  if (want != powerOn) {
+    powerOn = want;
+    for (Eye* e : { &amp;eyeBottom, &amp;eyeTop }) {
+      if (!e-&gt;ok) continue;
+      if (powerOn) e-&gt;dev.startRanging(); else e-&gt;dev.stopRanging();   // Sensoren schlafen lassen
+    }
+    if (powerOn) startCalibration();
+    for (int i = 0; i &lt; NUM_LEDS; i++) level[i] = 0;
+    prefs.putBool(&quot;on&quot;, powerOn);
+  }
+  server.send(200, &quot;text/plain&quot;, &quot;ok&quot;);
+}
+
+bool startEye(Eye&amp; e, bool doBegin) {
+  if (doBegin &amp;&amp; !e.dev.begin()) return false;
+  e.dev.setResolution(64);
+  e.dev.setRangingFrequency(15);
+  e.dev.startRanging();
+  return true;
+}
+
+void setup() {
+  Serial.begin(115200);
+  FastLED.addLeds&lt;WS2812B, LED_PIN, GRB&gt;(leds, NUM_LEDS);
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, MAX_MA);
+  FastLED.clear(true);
+
+  prefs.begin(&quot;spiegel&quot;, false);
+  colR = prefs.getUChar(&quot;r&quot;, colR); colG = prefs.getUChar(&quot;g&quot;, colG); colB = prefs.getUChar(&quot;bl&quot;, colB);
+  maxBright = prefs.getUChar(&quot;mb&quot;, maxBright); idleGlow = prefs.getUChar(&quot;ig&quot;, idleGlow);
+  FAR_MM = prefs.getFloat(&quot;far&quot;, FAR_MM); SPREAD_MM = prefs.getFloat(&quot;sp&quot;, SPREAD_MM);
+  powerOn = prefs.getBool(&quot;on&quot;, true);
+
+  WiFi.softAP(AP_NAME, AP_PASS);
+  server.on(&quot;/&quot;, handleRoot); server.on(&quot;/set&quot;, handleSet); server.on(&quot;/cal&quot;, handleCal); server.on(&quot;/power&quot;, handlePower); server.on(&quot;/touch&quot;, handleTouch);
+  server.begin();
+
+  eyeBottom.top = false; eyeBottom.flipX = FLIP_X_BOTTOM; eyeBottom.flipY = FLIP_Y_BOTTOM;
+  eyeTop.top = true;     eyeTop.flipX = FLIP_X_TOP;       eyeTop.flipY = FLIP_Y_TOP;
+
+  Wire.begin(21, 22);
+  Wire.setClock(100000);                 // langsam = sicher bei langen Kabeln
+
+  // Beide Sensoren haben dieselbe Adresse. Unteren kurz ausschalten,
+  // oberen starten und auf neue Adresse 0x44 umstellen.
+  pinMode(LPN_PIN, OUTPUT);
+  digitalWrite(LPN_PIN, LOW);
+  delay(100);
+  Serial.println(&quot;Oberer Sensor startet (ca. 10 s)...&quot;);
+  if (eyeTop.dev.begin()) {
+    eyeTop.dev.setAddress(0x44);
+    eyeTop.ok = startEye(eyeTop, false);
+  }
+  digitalWrite(LPN_PIN, HIGH);
+  delay(100);
+  Serial.println(&quot;Unterer Sensor startet (ca. 10 s)...&quot;);
+  eyeBottom.ok = startEye(eyeBottom, true);
+  Serial.printf(&quot;Oben: %s, unten: %s\n&quot;, eyeTop.ok ? &quot;ok&quot; : &quot;FEHLT&quot;, eyeBottom.ok ? &quot;ok&quot; : &quot;FEHLT&quot;);
+  if (!powerOn) { if (eyeTop.ok) eyeTop.dev.stopRanging(); if (eyeBottom.ok) eyeBottom.dev.stopRanging(); }
+  startCalibration();
+}
+
+void loop() {
+  server.handleClient();
+  readEye(eyeBottom);
+  readEye(eyeTop);
+  static uint32_t last = 0;
+  if (millis() - last &gt;= 16) { last = millis(); computeTargets(); drawLeds(); }
+}
+</pre></div>
+</div>
+
+<style>
+.faq{display:grid;gap:8px;margin-top:14px}
+.faq div{background:var(--card);padding:10px 14px;border-radius:4px}
+.faq b{display:block}
+</style>
+<div class="sec" id="hilfe"><h2>Wenn etwas nicht geht</h2></div>
+<div class="faq">
+  <div><b>Unten links blinkt eine LED rot</b>Mindestens ein Sensor wird nicht gefunden. SDA, SCL, 3V3 und GND an den Wago-Klemmen prüfen. Beim unteren Sensor auch das LPn-Kabel zu <code>D26</code>.</div>
+  <div><b>Unten links blinkt eine LED weiss</b>Der Spiegel kalibriert. 3 Sekunden Abstand halten, dann hört es auf.</div>
+  <div><b>Licht kommt seitenverkehrt oder auf der falschen Höhe</b>Teste jeden Sensor einzeln: Hand nur oben, dann nur unten. Beim falschen Sensor <code>FLIP_X_…</code> oder <code>FLIP_Y_…</code> auf <code>true</code> setzen, neu hochladen.</div>
+  <div><b>Leuchtet, obwohl keine Hand da ist</b>In der App «Neu kalibrieren» und 3 Sekunden Abstand halten. Hilft es nicht: «Reagiert ab» kleiner stellen.</div>
+  <div><b>Ab einer Bahn bleibt alles dunkel</b>Den Verbinder davor prüfen: Streifen ganz eingeschoben? DOUT an DIN? Pfeilrichtung?</div>
+  <div><b>Rot statt grün</b>Im Code bei <code>addLeds</code> <code>GRB</code> durch <code>RGB</code> ersetzen.</div>
+  <div><b>Licht zu schwach</b>In der App «Max. Helligkeit» ganz hoch. Raum abdunkeln. Spiegelfolie mit mehr Lichtdurchlass oder Opal-Polystyrol mit 60 % nehmen.</div>
+  <div><b>Oberer Sensor setzt manchmal aus</b>Das lange Kabel ist schuld. SDA- und SCL-Ader jeweils mit einer GND-Ader verdrillen und das Kabel nicht direkt neben den Stromkabeln führen.</div>
+</div>
+
+<style>
+.alt{background:var(--card);padding:14px 16px;border-radius:4px;margin-top:22px}
+</style>
+<div class="alt"><b>Günstigere Variante ohne Glas:</b> Spiegelfolie direkt auf ein <b>klares Acrylglas 3 mm</b> statt Glas. Das spart ca. CHF 30–50 und wiegt die Hälfte. Aber: Acryl biegt sich auf 160 cm leicht, das Spiegelbild wird dann etwas verzerrt, wie im Spiegelkabinett. Für einen Ganzkörperspiegel empfehle ich deshalb Glas.</div>
+
+</main>
+
+<script>
+{
+const S='stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="currentColor" font-weight="700" ${o}>${t}</text>`;
+const A=[
+ {l:'A',q:'1×',t:'ESP32 DevKit (hast du schon, 2 Stück)',svg:`<rect x="35" y="12" width="70" height="46" rx="4" ${S}/><rect x="52" y="20" width="36" height="22" ${S}/><path d="M40 12v-6M50 12v-6M60 12v-6M70 12v-6M80 12v-6M90 12v-6M100 12v-6M40 64v-6M50 64v-6M60 64v-6M70 64v-6M80 64v-6M90 64v-6M100 64v-6" ${S}/>`},
+ {l:'B',q:'4×',t:'LED-Streifen WS2812B, 5 V, 60 LEDs/m, 5 m, IP30, White PCB',svg:`<circle cx="65" cy="34" r="26" ${S}/><circle cx="65" cy="34" r="10" ${S}/><path d="M65 60h60M65 54h60" ${S}/><rect x="90" y="54" width="6" height="6" fill="currentColor"/><rect x="115" y="54" width="6" height="6" fill="currentColor"/>`},
+ {l:'C',q:'5×',t:'Eckverbinder 10 mm, 3-polig, Streifen–Streifen mit Kabel (10er-Pack)',svg:`<rect x="15" y="24" width="34" height="22" rx="3" ${S}/><rect x="91" y="24" width="34" height="22" rx="3" ${S}/><path d="M49 30c15 0 15-20 21-20s6 20 21 20M49 40c15 0 15 20 21 20s6-20 21-20" ${S}/>`},
+ {l:'D',q:'11×',t:'Anschlussclip 10 mm, 3-polig, Streifen auf offene Drähte (2 × 10er-Pack)',svg:`<rect x="15" y="24" width="34" height="22" rx="3" ${S}/><path d="M49 29h60M49 35h60M49 41h60" ${S}/>`},
+ {l:'E',q:'1×',t:'DC-Buchse 5,5 × 2,1 mm auf Schraubklemme',svg:`<rect x="40" y="20" width="44" height="30" rx="3" ${S}/><circle cx="62" cy="35" r="8" ${S}/><rect x="84" y="24" width="22" height="22" ${S}/><path d="M90 30h10M90 40h10" ${S}/>`},
+ {l:'F',q:'3×',t:'Dupont-Kabel Buchse–Stecker, 20 cm',svg:`<rect x="18" y="28" width="14" height="14" ${S}/><path d="M32 35h76" ${S}/><rect x="108" y="28" width="14" height="14" ${S}/><path d="M122 35h8" ${S}/>`},
+ {l:'N',q:'10×',t:'Dupont-Kabel Buchse–Stecker, 30 cm (für die Sensoren)',svg:`<rect x="18" y="28" width="14" height="14" ${S}/><path d="M32 35h70" ${S}/><rect x="102" y="28" width="14" height="14" ${S}/><path d="M116 35h8" ${S}/><text x="70" y="62" text-anchor="middle" font-size="11" fill="currentColor">30 cm</text>`},
+ {l:'M',q:'2×',t:'Tiefensensor VL53L5CX, 8×8 Zonen, mit Stiftleiste',svg:`<rect x="40" y="10" width="60" height="42" rx="3" ${S}/><rect x="60" y="22" width="20" height="10" rx="2" fill="currentColor"/><path d="M48 52v10M58 52v10M68 52v10M78 52v10M88 52v10" ${S}/>`},
+ {l:'W',q:'2×',t:'Litze 18 AWG (1 mm²), 5 m, rot + schwarz',svg:`<circle cx="50" cy="35" r="22" stroke="#d22" stroke-width="2.5" fill="none"/><circle cx="90" cy="35" r="22" ${S}/>`}
+];
+const B=[
+ {l:'H',q:'1×',t:'Glas 4 mm, 400 × 1600 mm, Kanten geschliffen (Glaserei oder Baumarkt-Zuschnitt)',svg:`<path d="M50 4l40-4v70l-40 4Z" fill="#dfe7ee" ${S.replace('fill="none" ','')}/>`},
+ {l:'O',q:'1×',t:'Spiegelfolie / Spionspiegelfolie, mind. 45 × 165 cm',svg:`<rect x="45" y="6" width="50" height="58" fill="#c7cfd8" stroke="currentColor" stroke-width="2.5"/><path d="M55 22l20-12M55 40l30-20" stroke="#fff" stroke-width="3"/>`},
+ {l:'X',q:'1×',t:'Transparentpapier oder matte Zeichenfolie, mind. 42 × 165 cm, + doppelseitiges Klebeband',svg:`<path d="M40 10h60v56H40Z" fill="#fafafa" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/>`},
+ {l:'P',q:'1×',t:'Opal-Polystyrol 2 mm (PS-Platte opal, lichtdurchlässig 45–60 %), 400 × 1600 mm',svg:`<path d="M50 6l40-4v64l-40 4Z" fill="#f2f2f2" stroke="currentColor" stroke-width="2.5"/>`},
+ {l:'R',q:'1×',t:'Rückwand MDF oder Hartfaser 6 mm (am besten weiss), 432 × 1632 mm',svg:`<rect x="50" y="4" width="40" height="62" ${S}/>`},
+ {l:'S',q:'4×',t:'Leiste Kiefer/Fichte 15 × 45 mm: 2 × 1602 mm, 2 × 432 mm',svg:`<path d="M20 30h100v10H20Z" ${S}/><path d="M20 30l6-6h100l-6 6M120 30v10l6-6V24" ${S}/>`},
+ {l:'T',q:'4×',t:'Quadratleiste 10 × 10 mm: 2 × 1602 mm, 2 × 382 mm',svg:`<path d="M20 34h100v6H20Z" ${S}/>`},
+ {l:'U',q:'10×',t:'Spiegelhalter transparent (Kunststoff) + Schrauben',svg:`<path d="M50 30h40v14H50Z" ${S}/><path d="M50 30l10-10h20l10 10" ${S}/><circle cx="70" cy="37" r="3" fill="currentColor"/>`},
+ {l:'G',q:'20×',t:'Wago 221-413 (3-fach), 2 Packungen à 10',svg:`<rect x="30" y="20" width="80" height="36" rx="4" ${S}/><path d="M48 20v-10h14v10M66 20v-10h14v10M84 20v-10h14v10" ${S}/>`},
+ {l:'K',q:'1×',t:'Netzteil Mean Well GST60A05-P1J, 5 V / 6 A, geschlossen (Galaxus, Distrelec)',svg:`<rect x="35" y="18" width="70" height="34" rx="6" ${S}/><path d="M105 35h20M35 35H15" ${S}/><circle cx="12" cy="35" r="4" ${S}/>`},
+ {l:'Z',q:'1×',t:'Kaltgerätekabel Schweizer Stecker (Typ 12) auf C13 (oft nicht beim Netzteil dabei). Optional: DC-Verlängerung 5,5 × 2,1 mm, 18 AWG, max. 2 m',svg:`<rect x="20" y="26" width="18" height="18" rx="3" ${S}/><path d="M38 35c30 0 30 20 60 20h20" ${S}/><rect x="118" y="47" width="14" height="16" rx="2" ${S}/>`},
+ {l:'L',q:'2×',t:'Holzklötzchen ca. 2 × 2 × 4 cm (für die Sensoren)',svg:`<path d="M45 24l25-10 25 10v26l-25 10-25-10Z" ${S}/><path d="M45 24l25 10 25-10M70 34v26" ${S}/>`},
+ {l:'V',q:'1×',t:'Kleinkram: Holzleim, 20 Schrauben 3,5 × 30, weisse Farbe matt, Heisskleber, Spiegelaufhänger (≥ 15 kg)',svg:`<path d="M40 50l20-30M60 20l6 4M50 56h40" ${S}/><circle cx="90" cy="32" r="12" ${S}/>`}
+];
+const card=p=>`<div class="part${p.own?' own':''}"><div class="top"><span>${p.l}</span><span>${p.q}</span></div><svg viewBox="0 0 140 70">${p.svg}</svg><small>${p.t}</small></div>`;
+document.getElementById('partsA').innerHTML=A.map(card).join('');
+document.getElementById('partsB').innerHTML=B.map(p=>card({...p,own:1})).join('');
+
+/* senkrechte LED-Bahn */
+const col=(x,y,h,dir,k)=>{let s=`<rect x="${x-4}" y="${y}" width="8" height="${h}" ${S}/>`;for(let i=0;i<k;i++){const cy=y+h*(i+.5)/k;s+=`<rect x="${x-2}" y="${cy-2}" width="4" height="4" fill="currentColor"/>`}const ay=dir<0?y-6:y+h+6;s+=`<path d="M${x} ${dir<0?y-2:y+h+2}v${dir*10}m-5 ${-dir*5}l5 ${dir*5} 5 ${-dir*5}" ${S}/>`;return s};
+const box=`<rect x="100" y="6" width="100" height="168" ${S}/>`;
+const xs=[104,113,122,131,140,149,158,167,176,185,194];
+
+const steps=[
+ {h:'Spiegelfolie auf das Glas',p:'H O',fig:`<path d="M60 160l60-150h70l-60 150Z" fill="#c7cfd8" ${S.replace('fill="none" ','')}/><path d="M100 120l30-70" stroke="#fff" stroke-width="4"/><rect x="200" y="60" width="54" height="34" rx="5" ${S}/><path d="M227 60v-10h18M252 76h18" ${S}/><path d="M272 68l12-6M272 76h14M272 84l12 6" stroke="currentColor" stroke-width="1.5"/>${T(20,24,'zu zweit!','font-weight="400"')}`,
+  li:['Am besten zuerst, die Folie braucht 1 Tag zum Trocknen.','Glas auf eine weiche Decke legen, putzen, staubfrei machen.','Glas und Klebeseite der Folie mit Seifenwasser einsprühen, Folie auflegen.','Mit der Rakel von der Mitte nach aussen Wasser und Blasen rausstreichen. Rand mit dem Cutter abschneiden.','Die Folienseite ist später die <b>Innenseite</b>.']},
+ {h:'Kasten bauen',p:'S V',fig:`<rect x="110" y="6" width="80" height="168" ${S}/><rect x="122" y="18" width="56" height="144" ${S}/><path d="M110 18h80M110 162h80" ${S}/>${T(200,90,'1602','font-weight="400"')}${T(130,14,'432','font-weight="400"')}${T(20,90,'innen','font-weight="400"')}${T(20,106,'402 × 1602','')}<circle cx="116" cy="12" r="2" fill="currentColor"/><circle cx="184" cy="12" r="2" fill="currentColor"/><circle cx="116" cy="168" r="2" fill="currentColor"/><circle cx="184" cy="168" r="2" fill="currentColor"/>`,
+  li:['Leisten <b>15 × 45 mm</b>. Die 2 langen (1602 mm) liegen <b>zwischen</b> den 2 kurzen (432 mm).','Pro Ecke Leim + 2 Schrauben durch die kurze in die lange Leiste. Vorbohren mit 3 mm.','Mit dem Winkel prüfen: alle Ecken 90°. Innenmass muss <b>402 × 1602 mm</b> sein.']},
+ {h:'Rückwand, Auflageleisten, Farbe',p:'R T V',fig:`<path d="M40 150h220M40 150v-110M260 150v-110" ${S}/><path d="M40 40h220" stroke="currentColor" stroke-width="5"/>${T(150,34,'Rückwand','text-anchor="middle"')}<rect x="44" y="136" width="10" height="10" fill="currentColor"/><rect x="246" y="136" width="10" height="10" fill="currentColor"/><path d="M60 150h0M268 150v-7" stroke="currentColor"/><path d="M272 150v-4m0-10v10" stroke="currentColor" stroke-width="1.5"/>${T(200,172,'6 mm bis Vorderkante','font-weight="400"')}<path d="M262 136h12M262 150h12" stroke="currentColor" stroke-width="1"/>`,
+  li:['Rückwand <b>R</b> hinten auflegen, mit Leim und Schrauben alle 20 cm festmachen.','Kasten umdrehen. Die Quadratleisten <b>T</b> innen ringsum einleimen: ihre Vorderkante liegt genau <b>6 mm</b> hinter der Vorderkante des Kastens. Darauf liegen später Glas (4 mm) + Opal-Polystyrol (2 mm).','Lange Auflageleisten 1602 mm, kurze 382 mm dazwischen.','Innen alles <b>matt weiss</b> streichen. Aussen nach Wunsch.']},
+ {h:'Kabellöcher bohren',p:'',fig:`${box}<circle cx="150" cy="168" r="4" ${S}/><circle cx="150" cy="12" r="4" ${S}/>${T(160,30,'oben Mitte','font-weight="400"')}${T(160,160,'unten Mitte','font-weight="400"')}${T(20,90,'Rückwand','font-weight="400"')}${T(20,106,'von innen','font-weight="400"')}`,
+  li:['In die Rückwand je ein <b>10-mm-Loch</b>, ca. 3 cm vom Rand: <b>unten Mitte</b> (Netzteil + unterer Sensor) und <b>oben Mitte</b> (oberer Sensor).']},
+ {h:'11 Bahnen anzeichnen',p:'',fig:`${box}${xs.map(x=>`<path d="M${x} 14v152" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>`).join('')}${T(10,24,'von links innen (mm):','font-weight="400" font-size="10"')}${['18','55','91','128','164','201','238','274','311','347','384'].map((t,i)=>T(10,38+i*13,t,'font-weight="400" font-size="10"')).join('')}`,
+  li:['Kasten liegt mit der Öffnung nach oben, du schaust also von vorne hinein.','11 <b>senkrechte</b> Linien auf die Rückwand, gemessen vom <b>linken Innenrand</b>: <code>18</code> <code>55</code> <code>91</code> <code>128</code> <code>164</code> <code>201</code> <code>238</code> <code>274</code> <code>311</code> <code>347</code> <code>384</code> mm.','Die Bahnen beginnen und enden je <b>35 mm</b> vom oberen und unteren Innenrand.']},
+ {h:'Streifen in 11 Bahnen schneiden',p:'B',fig:`<rect x="10" y="70" width="280" height="22" ${S}/>${Array.from({length:24},(_,i)=>`<rect x="${14+i*11.2}" y="78" width="6" height="6" fill="currentColor"/>`).join('')}<path d="M281 60v42" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><circle cx="281" cy="50" r="6" ${S}/><circle cx="281" cy="28" r="6" ${S}/><path d="M276 45l10-12M276 33l10 12" ${S}/>${T(150,122,'92 LEDs ≈ 153 cm','text-anchor="middle" font-size="14"')}${T(150,140,'genau durch die Kupferpunkte','text-anchor="middle" font-weight="400"')}`,
+  li:['Aus jeder Rolle <b>3 Stücke à 92 LEDs</b> schneiden. Du brauchst <b>11 Stücke</b> (1012 LEDs), eins bleibt als Reserve.','Tipp: Nach je 10 LEDs mit Filzstift einen Strich machen, dann verzählst du dich nicht. Zweimal prüfen, dann <b>mitten durch die Kupferpunkte</b> schneiden.','<b>Vorher testen:</b> Ein Reststück hinter ein Stück Polystyrol + Papier halten, mit 3,5 cm Abstand (z. B. auf zwei Büchern). Siehst du kaum Punkte: weiter. Siehst du deutliche Punkte: mir Bescheid geben, dann machen wir den Kasten etwas tiefer.']},
+ {h:'Bahnen im Zickzack aufkleben',p:'B',fig:`${box}${xs.map((x,i)=>col(x,22,136,i%2?1:-1,12)).join('')}${T(14,40,'Bahn 1','')}${T(14,56,'Pfeile ↑','font-weight="400"')}${T(210,40,'Bahn 11','')}${T(210,56,'Pfeile ↑','font-weight="400"')}`,
+  li:['<b>Bahn 1 ist ganz links.</b> Pfeile zeigen nach <b>oben ↑</b>.','Bahn 2: Pfeile nach <b>unten ↓</b>. Bahn 3: oben ↑. Und so weiter. Bahn 11 zeigt wieder nach <b>oben ↑</b>.','Schutzfolie abziehen, mittig auf die Linie kleben. Alle 30 cm und an den Enden einen Punkt Heisskleber.']},
+ {h:'Oben verbinden',p:'C',fig:`${col(90,70,100,-1,6)}${col(190,70,100,1,6)}<rect x="78" y="40" width="24" height="18" rx="3" ${S}/><rect x="178" y="40" width="24" height="18" rx="3" ${S}/><path d="M90 40c0-30 100-30 100 0M96 40c0-22 88-22 88 0" ${S}/>${T(40,175,'Bahn 1→2, 3→4, 5→6, 7→8, 9→10','font-weight="400"')}`,
+  li:['Oben jeweils zwei Bahnen mit einem Eckverbinder <b>C</b> verbinden: <b>1→2, 3→4, 5→6, 7→8, 9→10</b>.','Deckel öffnen, Streifen ganz einschieben, zudrücken. <b>5V zu 5V, GND zu GND</b>, Daten von DOUT zu DIN (Beschriftung lesen).','Das <b>obere Ende von Bahn 11</b> bleibt frei: Kupferpunkte mit Klebeband abdecken.']},
+ {h:'Unten: Strom und Daten',p:'D E G W',fig:`${Array.from({length:11},(_,i)=>{const x=20+i*26;return `<path d="M${x} 14v26" stroke="currentColor" stroke-width="4"/><rect x="${x-6}" y="40" width="12" height="10" rx="2" ${S}/>${T(x-3,10,i+1,'font-size="9"')}`}).join('')}<path d="M10 120h280" stroke="#d22" stroke-width="3"/><path d="M10 135h280" stroke="currentColor" stroke-width="3"/>${[20,59,111,163,215,267].map(x=>`<rect x="${x-8}" y="112" width="16" height="30" rx="3" ${S}/>`).join('')}${[[20,20],[46,59],[72,59],[98,111],[124,111],[150,163],[176,163],[202,215],[228,215],[254,267],[280,267]].map(([a,b])=>`<path d="M${a} 50C${a} 80 ${b} 80 ${b} 112" stroke="currentColor" stroke-width="1.2" fill="none"/>`).join('')}${[46,98,150,202,254].map(x=>`<path d="M${x} 58c0 16 26 16 26 0" stroke="#1a8f3a" stroke-width="2" fill="none"/>`).join('')}${T(10,160,'+ 5V (rot) und − GND (schwarz) zum Netzteil','font-weight="400" font-size="11"')}${T(10,176,'grün = Daten: 2→3, 4→5, 6→7, 8→9, 10→11','font-weight="400" font-size="11" fill="#1a8f3a"')}`,
+  li:['An jedes <b>untere</b> Bahnende einen Anschlussclip <b>D</b> klemmen (11 Stück).','Rot (5V) und Schwarz (GND) unten entlang führen. An <b>6 Stellen</b> mit Wago-Klemmen anschliessen: bei Bahn 1, bei 2+3, 4+5, 6+7, 8+9, 10+11. So bekommt jede Bahn Strom.','<b>Daten:</b> DOUT von Bahn 2 an DIN von Bahn 3, DOUT 4 an DIN 5, DOUT 6 an DIN 7, DOUT 8 an DIN 9, DOUT 10 an DIN 11 (je eine Wago).','Der Strom kommt bei Bahn 1 an: rotes und schwarzes Kabel zur DC-Buchse <b>E</b> (+ und −), durchs Loch unten nach aussen.','Wagos flach hinlegen und mit Heisskleber im unteren Rand (unter den LEDs) festmachen.']},
+ {h:'ESP32 anschliessen',p:'A F G',fig:`<rect x="20" y="60" width="70" height="90" rx="4" ${S}/>${T(55,82,'ESP32','text-anchor="middle"')}${['VIN','GND','D16'].map((t,i)=>T(84,104+i*18,t,'text-anchor="end" font-size="10"')).join('')}<path d="M90 100h70" stroke="#d22" stroke-width="2.5"/><path d="M90 118h70" ${S}/><path d="M90 136h70" stroke="#1a8f3a" stroke-width="2.5"/>${T(166,104,'Wago + bei Bahn 1','font-weight="400" font-size="11"')}${T(166,122,'Wago − bei Bahn 1','font-weight="400" font-size="11"')}${T(166,140,'DIN Bahn 1 (Wago)','font-weight="400" font-size="11"')}`,
+  li:['ESP32 innen an die <b>untere Leiste</b> kleben, hochkant: Platine an der Leiste, Pins zeigen nach oben ins Innere. Flach auf der Rückwand hätte er mit den Kabeln zu wenig Platz. Heisskleber nur an den Rand, nicht auf die Chips. USB-Anschluss zum Loch hin.','Dupont-Kabel <b>F</b> auf <code>VIN</code>, <code>GND</code>, <code>D16</code>. Enden 1 cm abisolieren.','<code>VIN</code> → Wago + bei Bahn 1. <code>GND</code> → Wago − bei Bahn 1. <code>D16</code> → zusammen mit DIN von Bahn 1 in eine Wago.']},
+ {h:'Sensoren anschliessen und montieren',p:'M N G L',fig:`<path d="M150 20v140" stroke="currentColor" stroke-width="6"/>${T(158,90,'Spiegel','font-weight="400"')}<rect x="128" y="160" width="20" height="16" ${S}/><rect x="124" y="156" width="12" height="7" fill="currentColor" transform="rotate(-25 130 160)"/><path d="M128 158l-10-60M128 158l-60-50" stroke="#36a2ff" stroke-width="2" stroke-dasharray="5 4"/><rect x="128" y="4" width="20" height="16" ${S}/><rect x="124" y="17" width="12" height="7" fill="currentColor" transform="rotate(25 130 20)"/><path d="M128 22l-10 60M128 22l-60 50" stroke="#36a2ff" stroke-width="2" stroke-dasharray="5 4"/>${T(60,98,'25°','font-weight="400"')}${T(190,40,'3V3 → 3V3','font-weight="400" font-size="11"')}${T(190,56,'GND → GND','font-weight="400" font-size="11"')}${T(190,72,'SDA → D21','font-weight="400" font-size="11"')}${T(190,88,'SCL → D22','font-weight="400" font-size="11"')}${T(190,112,'nur unten:','font-size="11"')}${T(190,128,'LPn → D26','font-weight="400" font-size="11"')}`,
+  li:['Beide Sensoren hängen an denselben 4 Leitungen: <b>VIN → 3V3</b>, <b>GND → GND</b>, <b>SDA → D21</b>, <b>SCL → D22</b>. Dafür unten 4 Wago-Klemmen: je ESP32 + unterer Sensor + Kabel nach oben.','Zum <b>oberen</b> Sensor: 4 Dupont-Kabel <b>N</b> aneinander verlängern (je 2 mit einer Wago) oder ein 4-adriges Kabel aus dem Baumarkt nehmen. Innen hochführen, oben durchs Loch.','Nur beim <b>unteren</b> Sensor zusätzlich: <code>LPn</code> → <code>D26</code>.','Je einen Holzklotz <b>L</b> unten und oben mittig <b>aussen</b> an den Kasten. Sensoren darauf, Linse zur Mitte des Spiegels, ca. <b>25° nach vorne</b> geneigt.','Abstand Sensor → nächste LED messen (ca. 70 mm), im Code bei <code>SENSOR_GAP</code> eintragen.']},
+ {h:'Programm aufspielen',p:'A',fig:`<rect x="20" y="20" width="150" height="95" rx="6" ${S}/><rect x="30" y="30" width="130" height="75" ${S}/><path d="M10 125h170l-10-10H20Z" ${S}/>${T(95,58,'Arduino IDE','text-anchor="middle"')}<circle cx="95" cy="80" r="12" fill="currentColor"/><path d="M90 74l9 6-9 6Z" fill="var(--bg)"/><path d="M180 80c40 0 40 30 70 30" ${S}/><rect x="250" y="92" width="44" height="36" rx="3" ${S}/>`,
+  li:['Netzteil <b>nicht</b> eingesteckt lassen.','Laptop per USB an den ESP32.','Siehe <a href="#programm">Programm aufspielen</a> unten. Beim ersten Mal ca. 15 Minuten.','Danach USB wieder abziehen.']},
+ {h:'Testen und Farbe wählen',p:'K',fig:`<rect x="30" y="10" width="80" height="150" rx="12" ${S}/><rect x="38" y="26" width="64" height="118" ${S}/>${T(70,52,'WLAN','text-anchor="middle" font-size="11"')}<rect x="44" y="60" width="52" height="18" rx="3" fill="currentColor"/>${T(70,73,'Spiegel','text-anchor="middle" fill="var(--bg)" font-size="10"')}<path d="M130 85h40m-8-6 8 6-8 6" ${S}/><rect x="185" y="30" width="100" height="110" rx="6" ${S}/>${T(235,52,'192.168.4.1','text-anchor="middle" font-size="11"')}<rect x="198" y="62" width="74" height="22" rx="3" fill="#36a2ff"/>${T(235,104,'Farbe · Abstand','text-anchor="middle" font-size="10" font-weight="400"')}<path d="M198 118h74" ${S}/><circle cx="250" cy="118" r="5" fill="currentColor"/>`,
+  li:['Netzteil <b>K</b> mit dem Kaltgerätekabel <b>Z</b> verbinden, in die DC-Buchse stecken und in die Steckdose. Das Netzteil selbst versteckst du hinter einem Möbel (Kabel max. 2 m). <b>3 Sekunden Abstand</b> halten, der Spiegel kalibriert (ca. 25 s nach dem Einstecken).','Blinkt unten links rot: siehe <a href="#hilfe">Hilfe</a>.','Hand oben, in der Mitte, unten vor die LEDs halten: Das Licht muss mitgehen.','Handy-WLAN <code>Spiegel</code> + dein Passwort, im Browser <code>192.168.4.1</code>. Ein/Aus, Farbe, Helligkeit, Abstand, Grösse einstellen. Auf dem <b>kleinen Spiegel in der App</b> mit dem Finger drüberfahren: Der echte Spiegel leuchtet an derselben Stelle. Im Browser «Zum Home-Bildschirm» wählen, dann hast du die App.']},
+ {h:'Zweite Streuschicht',p:'X',fig:`<path d="M40 150h220M40 150v-110M260 150v-110" ${S}/><path d="M40 40h220" stroke="currentColor" stroke-width="5"/>${T(150,34,'Rückwand + LEDs','text-anchor="middle" font-weight="400"')}<rect x="44" y="120" width="12" height="12" fill="currentColor"/><rect x="244" y="120" width="12" height="12" fill="currentColor"/><path d="M44 118h212" stroke="#888" stroke-width="2" stroke-dasharray="6 3"/><path d="M44 146h212" stroke="currentColor" stroke-width="3"/>${T(150,112,'Transparentpapier X (hinter den Leisten)','text-anchor="middle" font-size="11" font-weight="400"')}${T(150,170,'Opal-Polystyrol + Glas (vorne)','text-anchor="middle" font-size="11" font-weight="400"')}`,
+  li:['Erst machen, wenn alles getestet ist (Schritt 13).','Transparentpapier <b>X</b> auf 400 × 1600 mm zuschneiden.','Auf die <b>Rückseite</b> der Auflageleisten doppelseitiges Klebeband kleben (die Seite zu den LEDs hin).','Papier leicht wölben, von vorne hinter die Leisten schieben und rundum andrücken. Es hängt jetzt ca. 1 cm hinter dem Polystyrol und ca. 2,5 cm vor den LEDs. Dieser Abstand macht das Licht so weich.']},
+ {h:'Front einsetzen',p:'H P U',fig:`${[['Glas + Folie',50,'#c7cfd8'],['Opal-PS',125,'#f4f4f4'],['Kasten',200,'none']].map(([t,x,f])=>`<path d="M${x} 40l40-22v120l-40 22Z" fill="${f}" ${S.replace('fill="none" ','')}/>${T(x+20,176,t,'text-anchor="middle" font-size="11"')}`).join('')}<path d="M40 90H14m6-6-6 6 6 6" ${S}/>${T(4,76,'vorne','font-size="10" font-weight="400"')}`,
+  li:['Kasten flach hinlegen, Öffnung nach oben.','Opal-Polystyrol <b>P</b> auf die Auflageleisten legen (Schutzfolien ab, nicht knicken).','Glas <b>H</b> zu zweit darauf legen, <b>Folienseite nach unten</b> (zum Polystyrol).','Mit 10 Spiegelhaltern <b>U</b> rundum auf der Kastenkante festschrauben: 3 pro Langseite, 2 pro Kurzseite. Nicht zu fest.']},
+ {h:'Aufhängen, fertig',p:'V',fig:`<rect x="120" y="6" width="60" height="150" rx="2" stroke="currentColor" stroke-width="5" fill="none"/><rect x="124" y="10" width="52" height="142" fill="#c7cfd8"/><circle cx="150" cy="60" r="22" fill="#36a2ff" opacity=".5"/><circle cx="150" cy="60" r="10" fill="#36a2ff" opacity=".8"/><path d="M60 176h180" stroke="currentColor" stroke-width="2"/><path d="M180 156v20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>${T(186,172,'ca. 30 cm','font-weight="400" font-size="11"')}`,
+  li:['Mit 2 Spiegelaufhängern (je ≥ 15 kg) an den langen Leisten an die Wand, ca. <b>30 cm</b> über dem Boden. Dübel passend zur Wand.','Oder anlehnen und oben mit einem Winkel oder Gurt gegen Kippen sichern.','Netzteil einstecken, 3 Sekunden Abstand, fertig.']}
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="head"><span class="n">${i+1}</span><div><h3>${s.h}</h3>${s.p?`<small style="color:var(--mute)">Teile: ${s.p}</small>`:''}</div></div><div class="fig"><svg viewBox="0 0 300 180">${s.fig}</svg></div><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').textContent);btn.textContent='Kopiert ✓'}catch(e){btn.textContent='Bitte markieren und kopieren'}setTimeout(()=>btn.textContent='Kopieren',2500)});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
